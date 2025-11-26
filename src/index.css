@@ -1,0 +1,140 @@
+/* src/index.css */
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Poppins:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Theme variables for light and dark modes. Tailwind colors reference these variables. */
+  :root {
+    --color-primary-bg: #ffffff;
+    --color-secondary-bg: #f3f4f6;
+    --color-accent-1: #0ea5a4;
+    --color-accent-2: #fb7185;
+    --color-text-primary: #0f172a;
+    --color-text-secondary: #475569;
+  }
+
+  /* Dark theme: toggled by adding the 'dark' class to documentElement */
+  .dark {
+    --color-primary-bg: #0b1220;
+    --color-secondary-bg: #071029;
+    --color-accent-1: #00f5c3;
+    --color-accent-2: #f78da7;
+    --color-text-primary: #e6eef8;
+    --color-text-secondary: #9aa6b2;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-primary-bg text-text-primary font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-accent-1 text-primary-bg;
+  }
+
+  /* Tile and heading UI enhancements (light/dark aware via CSS vars) */
+  --tile-shadow: 0 6px 18px rgba(15,23,42,0.06);
+  --tile-hover-shadow: 0 18px 40px rgba(15,23,42,0.12);
+  --tile-border: rgba(15,23,42,0.04);
+
+  .dark & {
+    /* when .dark is applied to html/documentElement, CSS variables above change via .dark block
+       but provide fallbacks here if necessary */
+  }
+}
+
+/* Generic tile styles: add to main card wrappers to get consistent hover & shadow */
+/* Tile wrapper: holds a decorative background (::before) that's revealed when the inner card lifts */
+.tile {
+  position: relative; /* wrapper for background layer */
+  display: block;
+  overflow: visible; /* allow inner to lift outside without clipping */
+}
+
+/* Decorative background sitting behind the card. It will be revealed when the inner card moves up. */
+/* Decorative background removed: tiles will no longer show a colored layer behind on hover. */
+
+/* Inner card that actually holds content and gets lifted on hover */
+.tile-inner {
+  position: relative;
+  z-index: 10; /* above the decorative background */
+  transition: transform 260ms cubic-bezier(.2,.9,.2,1), box-shadow 260ms cubic-bezier(.2,.9,.2,1), border-color 260ms;
+  box-shadow: var(--tile-shadow);
+  border: 1px solid var(--tile-border);
+  border-radius: inherit;
+  will-change: transform;
+}
+
+.tile:hover .tile-inner {
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: var(--tile-hover-shadow);
+  border-color: var(--tile-border); /* keep hover border neutral */
+}
+
+/* No ::before decorative background to reveal */
+
+/* Adjust tile shadows for dark mode */
+.dark .tile-inner {
+  box-shadow: 0 8px 26px rgba(2,6,23,0.6);
+  border-color: rgba(255,255,255,0.03);
+}
+.dark .tile:hover .tile-inner {
+  box-shadow: 0 20px 48px rgba(2,6,23,0.75);
+  border-color: var(--tile-border);
+}
+
+.section-title {
+  text-shadow: 0 6px 18px rgba(15,23,42,0.06);
+}
+.dark .section-title {
+  text-shadow: 0 6px 22px rgba(0,0,0,0.6);
+}
+
+.section-title-bg {
+  pointer-events: none;
+  user-select: none;
+  display: inline-block;
+  color: rgba(15,23,42,0.06); 
+  -webkit-text-fill-color: currentColor;
+  mix-blend-mode: normal;
+}
+.dark .section-title-bg {
+  color: rgba(230,238,248,0.08);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-secondary-bg;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-accent-1 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-opacity-80;
+}
+
+.section-fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.perspective {
+  perspective: 1000px;
+}
+
+.experience-card-inner {
+  transform-style: preserve-3d; 
+}
+
+.experience-card-front,
+.experience-card-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
